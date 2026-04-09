@@ -31,7 +31,7 @@ app.use(express.json())
 // set up the folder path for serving the react frontend
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-app.use(express.static(path.join(__dirname, '../frontend/dist')))
+app.use(express.static(path.join(__dirname, 'public')))
 
 // set up sessions so users stay logged in between requests
 app.use(
@@ -62,7 +62,7 @@ app.get('/api/ping', (req, res) => {
 
 // send the react app for any route that isnt an api route
 app.get('/{*path}', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'))
+  res.sendFile(path.join(__dirname, 'public', 'index.html'))
 })
 
 // connect to mongodb first then start the server
